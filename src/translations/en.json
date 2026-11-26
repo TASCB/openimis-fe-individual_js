@@ -686,7 +686,7 @@
       "pageTitle": "Field Monitoring",
       "pendingShort": "Queue",
       "period": "Submitted",
-      "permissionDeniedBody": "Ask an administrator to grant the “Survey Dashboard” right (953001) to your role.",
+      "permissionDeniedBody": "Ask an administrator to grant the “Survey Dashboard” right (953101) to your role.",
       "permissionDeniedTitle": "Survey Monitoring is not available for your role",
       "pipeline": "Data collection pipeline",
       "pipelineHistory": "Pipeline over time",

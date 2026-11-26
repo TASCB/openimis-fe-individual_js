@@ -442,7 +442,7 @@ function SurveyMonitoringDashboardPage() {
                 {t("survey.dashboard.permissionDeniedTitle", "Survey Monitoring is not available for your role")}
               </Typography>
               <Typography variant="body2" color="textSecondary">
-                {t("survey.dashboard.permissionDeniedBody", "Ask an administrator to grant the “Survey Dashboard” right (953001) to your role.")}
+                {t("survey.dashboard.permissionDeniedBody", "Ask an administrator to grant the “Survey Dashboard” right (953101) to your role.")}
               </Typography>
             </Box>
           </Box>
@@ -600,7 +600,7 @@ function SurveyMonitoringDashboardPage() {
       {errorMsg ? (
         <MuiAlert severity={isPermError ? "warning" : "error"} variant="outlined" className={classes.rowMargin}>
           {isPermError
-            ? t("survey.dashboard.permissionDeniedBody", "Ask an administrator to grant the “Survey Dashboard” right (953001) to your role.")
+            ? t("survey.dashboard.permissionDeniedBody", "Ask an administrator to grant the “Survey Dashboard” right (953101) to your role.")
             : `${t("survey.dashboard.loadError", "Could not load the dashboard from the backend")}: ${errorMsg}`}
         </MuiAlert>
       ) : null}

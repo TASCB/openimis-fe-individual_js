@@ -22,7 +22,7 @@ export const RIGHT_PMT_RERUN = 180005;
 
 export const RIGHT_SCHEMA_SEARCH = 171001;
 
-export const RIGHT_SURVEY_DASHBOARD = 953001;
+export const RIGHT_SURVEY_DASHBOARD = 953101;
 
 export const BENEFIT_PLANS_LIST_TAB_VALUE = 'BenefitPlansListTab';
 export const INDIVIDUALS_LIST_TAB_VALUE = 'IndividualsListTab';

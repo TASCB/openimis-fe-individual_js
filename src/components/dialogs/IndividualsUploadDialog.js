@@ -64,13 +64,13 @@ function IndividualsUploadDialog({
   const handleFileInputChange = async (selectedFile) => {
     if (selectedFile) {
       try {
-        const fileHeaders = await getHeadersFromCSV(selectedFile);
-        const filteredHeaders = fileHeaders.filter(
-          (header) => header !== 'recipient_info' && header !== 'group_code',
-        );
+        const fileHeaders = (await getHeadersFromCSV(selectedFile)).map((header) => header.trim());
+        const filteredHeaders = fileHeaders.filter((header) => header !== 'recipient_info');
         setHeaders(filteredHeaders);
+        setGroupAggregationHeader(filteredHeaders.includes('group_code') ? 'group_code' : null);
       } catch (error) {
         setHeaders([]);
+        setGroupAggregationHeader(null);
       }
     }
   };
@@ -82,6 +82,7 @@ function IndividualsUploadDialog({
   const handleClose = () => {
     setForms({});
     setHeaders([]);
+    setGroupAggregationHeader(null);
     setIsOpen(false);
   };
 

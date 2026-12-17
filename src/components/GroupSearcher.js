@@ -26,7 +26,7 @@ import {
 import {
   DEFAULT_PAGE_SIZE,
   ROWS_PER_PAGE_OPTIONS,
-  RIGHT_GROUP_UPDATE, INDIVIDUAL_MODULE_NAME, INDIVIDUAL_LABEL,
+  RIGHT_GROUP_SEARCH, RIGHT_GROUP_UPDATE, INDIVIDUAL_MODULE_NAME, INDIVIDUAL_LABEL,
   INDIVIDUAL_GROUP_MENU_CONTRIBUTION_KEY,
 } from '../constants';
 import GroupFilter from './GroupFilter';
@@ -70,7 +70,7 @@ function GroupSearcher({
     return `${modulesManager.getRef('individual.route.group')}/${group?.id}`;
   }
 
-  const onDoubleClick = (group, newTab = false) => rights.includes(RIGHT_GROUP_UPDATE)
+  const onDoubleClick = (group, newTab = false) => rights.includes(RIGHT_GROUP_SEARCH)
   && historyPush(modulesManager, history, 'individual.route.group', [group?.id], newTab);
 
   const fetch = (params) => fetchGroupsList(modulesManager, params);

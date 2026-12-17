@@ -16,7 +16,7 @@ import _ from 'lodash';
 import { withTheme, withStyles } from '@material-ui/core/styles';
 import DeleteIcon from '@material-ui/icons/Delete';
 import UndoIcon from '@material-ui/icons/Undo';
-import { RIGHT_INDIVIDUAL_UPDATE } from '../constants';
+import { RIGHT_INDIVIDUAL_SEARCH, RIGHT_INDIVIDUAL_UPDATE } from '../constants';
 import {
   fetchIndividual, deleteIndividual, updateIndividual, undoDeleteIndividual,
 } from '../actions';
@@ -108,6 +108,8 @@ function IndividualPage({
     return true;
   };
 
+  // Search-only roles (registry viewers) open the member read-only.
+  const canEdit = rights.includes(RIGHT_INDIVIDUAL_UPDATE);
   const canSave = () => !isMandatoryFieldsEmpty() && doesIndividualChange();
 
   const handleSave = () => {
@@ -171,7 +173,7 @@ function IndividualPage({
   ];
 
   return (
-    rights.includes(RIGHT_INDIVIDUAL_UPDATE) && (
+    rights.includes(RIGHT_INDIVIDUAL_SEARCH) && (
       <div className={classes.page}>
         <Helmet title={formatMessageWithValues(intl, 'individual', 'pageTitle', titleParams(individual))} />
         <Form
@@ -185,11 +187,12 @@ function IndividualPage({
           back={back}
           mandatoryFieldsEmpty={isMandatoryFieldsEmpty}
           canSave={canSave}
-          save={handleSave}
+          save={canEdit ? handleSave : undefined}
+          readOnly={!canEdit}
           HeadPanel={IndividualHeadPanel}
           Panels={[IndividualTabPanel]}
           rights={rights}
-          actions={actions}
+          actions={canEdit ? actions : []}
           setConfirmedAction={setConfirmedAction}
           saveTooltip={formatMessage(intl, 'individual', `saveButton.tooltip.${canSave ? 'enabled' : 'disabled'}`)}
         />

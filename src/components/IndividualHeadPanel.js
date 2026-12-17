@@ -23,7 +23,7 @@ const styles = (theme) => ({
 class IndividualHeadPanel extends FormPanel {
   render() {
     const {
-      intl, edited, classes, mandatoryFieldsEmpty,
+      intl, edited, classes, mandatoryFieldsEmpty, readOnly = false,
     } = this.props;
     const individual = { ...edited };
     const currentDate = new Date();
@@ -64,6 +64,7 @@ class IndividualHeadPanel extends FormPanel {
               module="individual"
               label="individual.firstName"
               required
+              readOnly={readOnly}
               onChange={(v) => this.updateAttribute('firstName', v)}
               value={individual?.firstName}
             />
@@ -73,6 +74,7 @@ class IndividualHeadPanel extends FormPanel {
               module="individual"
               label="individual.lastName"
               required
+              readOnly={readOnly}
               onChange={(v) => this.updateAttribute('lastName', v)}
               value={individual?.lastName}
             />
@@ -83,6 +85,7 @@ class IndividualHeadPanel extends FormPanel {
               module="individual"
               label="individual.dob"
               required
+              readOnly={readOnly}
               onChange={(v) => this.updateAttribute('dob', v)}
               value={individual?.dob}
               maxDate={currentDate}
@@ -96,7 +99,7 @@ class IndividualHeadPanel extends FormPanel {
               pubRef="location.DetailedLocation"
               withNull
               required={false}
-              readOnly={locReadOnly}
+              readOnly={readOnly || locReadOnly}
               value={!edited ? null : edited.location}
               onChange={(v) => this.updateAttribute('location', v)}
               filterLabels={false}

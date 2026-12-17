@@ -31,6 +31,7 @@ import {
   DEFAULT_PAGE_SIZE,
   ROWS_PER_PAGE_OPTIONS,
   EMPTY_STRING,
+  RIGHT_INDIVIDUAL_SEARCH,
   RIGHT_INDIVIDUAL_UPDATE,
   RIGHT_SCHEMA_SEARCH,
   FETCH_BENEFIT_PLAN_SCHEMA_FIELDS_REF,
@@ -114,7 +115,7 @@ function IndividualSearcher({
     return `${modulesManager.getRef('individual.route.individual')}/${individual?.id}`;
   }
 
-  const onDoubleClick = (individual, newTab = false) => rights.includes(RIGHT_INDIVIDUAL_UPDATE)
+  const onDoubleClick = (individual, newTab = false) => rights.includes(RIGHT_INDIVIDUAL_SEARCH)
   && historyPush(modulesManager, history, 'individual.route.individual', [individual?.id], newTab);
 
   const fetch = (params) => fetchIndividualsList(modulesManager, params);

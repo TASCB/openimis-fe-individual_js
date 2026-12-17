@@ -31,6 +31,7 @@ import {
   DEFAULT_PAGE_SIZE,
   ROWS_PER_PAGE_OPTIONS,
   EMPTY_STRING,
+  RIGHT_INDIVIDUAL_SEARCH,
   RIGHT_INDIVIDUAL_UPDATE,
   RIGHT_INDIVIDUAL_DELETE,
   INDIVIDUAL_MODULE_NAME,
@@ -94,7 +95,7 @@ function EnrolledMembersSearcher({
     formatMessage(intl, 'individual', 'individual.undo.confirm.message'),
   );
 
-  const onDoubleClick = (individual, newTab = false) => rights.includes(RIGHT_INDIVIDUAL_UPDATE)
+  const onDoubleClick = (individual, newTab = false) => rights.includes(RIGHT_INDIVIDUAL_SEARCH)
     && !deletedIndividualUuids.includes(individual.id)
     && historyPush(modulesManager, history, 'individual.route.individual', [individual?.id], newTab);
 

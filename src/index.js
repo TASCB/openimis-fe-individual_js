@@ -51,6 +51,7 @@ import {
   INDIVIDUAL_MODULE_NAME,
   RIGHT_GROUP_SEARCH,
   RIGHT_INDIVIDUAL_SEARCH,
+  RIGHT_INDIVIDUAL_CREATE,
   RIGHT_PMT_RERUN,
   RIGHT_SURVEY_DASHBOARD,
   PMT_FORMULA_LABEL,
@@ -156,7 +157,7 @@ const DEFAULT_CONFIG = {
       text: <FormattedMessage module={INDIVIDUAL_MODULE_NAME} id="menu.api" />,
       icon: <MenuIcon />,
       route: `/${ROUTE_API_IMPORTS}`,
-      filter: (rights) => rights.includes(RIGHT_INDIVIDUAL_SEARCH),
+      filter: (rights) => rights.includes(RIGHT_INDIVIDUAL_CREATE),
       id: 'individual.api_imports',
     },
     {

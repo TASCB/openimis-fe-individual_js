@@ -22,7 +22,9 @@ import { bindActionCreators } from 'redux';
 import WorkflowsPicker from '../../pickers/WorkflowsPicker';
 import { fetchWorkflows } from '../../actions';
 import IndividualsHistoryUploadDialog from './IndividualsHistoryUploadDialog';
-import { EMPTY_STRING, INDIVIDUAL_MODULE_NAME, PYTHON_DEFAULT_IMPORT_WORKFLOW } from '../../constants';
+import {
+  EMPTY_STRING, INDIVIDUAL_MODULE_NAME, PYTHON_DEFAULT_IMPORT_WORKFLOW, RIGHT_INDIVIDUAL_CREATE,
+} from '../../constants';
 import downloadTemplate from '../../util/export';
 
 const styles = (theme) => ({
@@ -34,6 +36,7 @@ function IndividualsUploadDialog({
   workflows,
   fetchWorkflows,
   coreAlert,
+  rights,
 }) {
   const modulesManager = useModulesManager();
   const [isOpen, setIsOpen] = useState(false);
@@ -166,6 +169,8 @@ function IndividualsUploadDialog({
   const downloadExampleTemplate = () => {
     downloadTemplate();
   };
+
+  if (!rights.includes(RIGHT_INDIVIDUAL_CREATE)) return null;
 
   return (
     <>

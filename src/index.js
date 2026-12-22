@@ -19,6 +19,7 @@ import IndividualPage from './pages/IndividualPage';
 import EnrollmentPage from './pages/EnrollmentPage';
 import GroupsPage from './pages/GroupsPage';
 import GroupPage from './pages/GroupPage';
+import HouseholdSearch from './components/HouseholdSearch';
 import { IndividualsListTabLabel, IndividualsListTabPanel } from './components/IndividualsListTab';
 import {
   IndividalChangelogTabLabel,
@@ -115,6 +116,7 @@ const { BenefitPlansListTabLabel, BenefitPlansListTabPanel } = getBenefitPlansLi
 const DEFAULT_CONFIG = {
   translations: [{ key: 'en', messages: flatten(messages_en) }],
   reducers: [{ key: 'individual', reducer }],
+  'core.AppBar': [HouseholdSearch],
   'core.Router': [
     { path: ROUTE_INDIVIDUALS, component: IndividualsPage },
     { path: ROUTE_NON_CONSENTED, component: NonConsentedHouseholdsPage },

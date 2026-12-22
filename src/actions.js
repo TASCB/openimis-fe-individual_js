@@ -575,6 +575,17 @@ export function fetchGroups(mm, params, projection = null) {
   return graphql(payload, ACTION_TYPE.SEARCH_GROUPS);
 }
 
+const HOUSEHOLD_SEARCH_LIMIT = 10;
+
+export function searchHouseholdsByCode(mm, code) {
+  const payload = formatPageQueryWithCount(
+    'group',
+    [`code_Icontains: ${JSON.stringify(code)}`, 'isDeleted: false', `first: ${HOUSEHOLD_SEARCH_LIMIT}`],
+    GROUP_LIST_PROJECTION(mm),
+  );
+  return graphql(payload, ACTION_TYPE.SEARCH_HOUSEHOLD_BY_CODE);
+}
+
 export function fetchIndividual(mm, params) {
   const payload = formatPageQuery(
     'individual',

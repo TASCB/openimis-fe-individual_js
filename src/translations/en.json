@@ -214,6 +214,12 @@
     "pageTitle": "Individuals History",
     "searcherResultsTitle": "{individualHistoryTotalCount} Historical Records Found"
   },
+  "householdSearch": {
+    "placeholder": "Search household code",
+    "none": "No household found",
+    "failed": "Search failed. Try again.",
+    "more": "Showing {shown} of {total}. Type more of the code."
+  },
   "groups": {
     "pageTitle": "Groups",
     "searcherResultsTitle": "{groupsTotalCount} Groups Found"

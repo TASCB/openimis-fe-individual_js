@@ -9,12 +9,14 @@ import MenuIcon from '@material-ui/icons/Menu';
 import AssessmentIcon from '@material-ui/icons/Assessment';
 import FormatListBulletedIcon from '@material-ui/icons/FormatListBulleted';
 import TimelineIcon from '@material-ui/icons/Timeline';
+import PictureAsPdfIcon from '@material-ui/icons/PictureAsPdf';
 import messages_en from './translations/en.json';
 import reducer from './reducer';
 import IndividualsPage from './pages/IndividualsPage';
 import NonConsentedHouseholdsPage from './pages/NonConsentedHouseholdsPage';
 import EligibleHouseholdsPage from './pages/EligibleHouseholdsPage';
 import EligibleMembersPage from './pages/EligibleMembersPage';
+import TargetingFormsPage from './pages/TargetingFormsPage';
 import IndividualPage from './pages/IndividualPage';
 import EnrollmentPage from './pages/EnrollmentPage';
 import GroupsPage from './pages/GroupsPage';
@@ -55,6 +57,7 @@ import {
   RIGHT_INDIVIDUAL_CREATE,
   RIGHT_PMT_RERUN,
   RIGHT_SURVEY_DASHBOARD,
+  RIGHT_TARGETING_FORM_SEARCH,
   PMT_FORMULA_LABEL,
   PMT_CONFIG_TABS_LABEL_CONTRIBUTION_KEY,
   PMT_CONFIG_TABS_PANEL_CONTRIBUTION_KEY,
@@ -108,6 +111,7 @@ const ROUTE_SURVEY_DASHBOARD = 'survey-monitoring';
 
 const ROUTE_ELIGIBLE_HOUSEHOLDS = 'eligible-households';
 const ROUTE_ELIGIBLE_MEMBERS = 'eligible-members';
+const ROUTE_TARGETING_FORMS = 'targeting-forms';
 
 const BENEFIT_PLAN_TABS_LABEL_REF_KEY = 'socialProtection.BenefitPlansListTabLabel';
 const BENEFIT_PLAN_TABS_PANEL_REF_KEY = 'socialProtection.BenefitPlansListTabPanel';
@@ -132,6 +136,7 @@ const DEFAULT_CONFIG = {
     { path: ROUTE_SURVEY_DASHBOARD, component: SurveyMonitoringDashboardPage },
     { path: ROUTE_ELIGIBLE_HOUSEHOLDS, component: EligibleHouseholdsPage },
     { path: ROUTE_ELIGIBLE_MEMBERS, component: EligibleMembersPage },
+    { path: ROUTE_TARGETING_FORMS, component: TargetingFormsPage },
   ],
   'socialProtection.MainMenu': [
     {
@@ -196,6 +201,13 @@ const DEFAULT_CONFIG = {
       route: `/${ROUTE_ELIGIBLE_MEMBERS}`,
       filter: (rights) => rights.includes(RIGHT_INDIVIDUAL_SEARCH),
       id: 'individual.eligibleMembers',
+    },
+    {
+      text: <FormattedMessage module={INDIVIDUAL_MODULE_NAME} id="menu.targetingForms" />,
+      icon: <PictureAsPdfIcon />,
+      route: `/${ROUTE_TARGETING_FORMS}`,
+      filter: (rights) => rights.includes(RIGHT_TARGETING_FORM_SEARCH),
+      id: 'individual.targetingForms',
     },
   ],
   refs: [

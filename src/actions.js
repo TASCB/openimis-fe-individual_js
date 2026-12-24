@@ -1,7 +1,9 @@
 /* eslint-disable no-tabs */
 import {
+  baseApiUrl,
   decodeId,
   graphql,
+  graphqlMutation,
   formatPageQuery,
   formatQuery,
   formatPageQueryWithCount,
@@ -1875,4 +1877,40 @@ export function updatePmtGlobalFormula(modulesManager, id, formula, isActive = t
       requestedDateTime: new Date(),
     },
   );
+}
+
+export function fetchTargetingForms(mm, params) {
+  const payload = formatPageQueryWithCount('targetingForm', params, [
+    'uuid', 'formType', 'fileName', 'size', 'note', 'dateCreated', 'uploadedBy', 'canDelete',
+    `location${mm.getProjection('location.Location.FlatProjection')}`,
+  ]);
+  return graphql(payload, ACTION_TYPE.SEARCH_TARGETING_FORMS);
+}
+
+export function deleteTargetingForm(id, reason, clientMutationLabel) {
+  return graphqlMutation(
+    `mutation ($input: DeleteTargetingFormMutationInput!) {
+      deleteTargetingForm(input: $input) { clientMutationId internalId }
+    }`,
+    { input: { id, reason, clientMutationLabel } },
+  );
+}
+
+export const targetingFormUrl = (id) => `${baseApiUrl}/individual/targeting_forms/${id}/`;
+
+export async function uploadTargetingForm({
+  village, formType, note, file, replaces,
+}) {
+  const form = new FormData();
+  Object.entries({
+    village, form_type: formType, note, replaces, file,
+  }).forEach(([key, value]) => form.append(key, value));
+  try {
+    const response = await fetch(`${baseApiUrl}/individual/targeting_forms/`, {
+      method: 'POST', body: form, credentials: 'same-origin',
+    });
+    return await response.json();
+  } catch (e) {
+    return { success: false };
+  }
 }

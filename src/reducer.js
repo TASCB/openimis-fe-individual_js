@@ -67,6 +67,7 @@ export const ACTION_TYPE = {
   UPDATE_PMT_GLOBAL_FORMULA: "UPDATE_PMT_GLOBAL_FORMULA",
   FETCH_ELIGIBLE_HOUSEHOLDS: "FETCH_ELIGIBLE_HOUSEHOLDS",
   FETCH_ELIGIBLE_MEMBERS: "FETCH_ELIGIBLE_MEMBERS",
+  SEARCH_TARGETING_FORMS: "INDIVIDUAL_SEARCH_TARGETING_FORMS",
   SURVEY_DASHBOARD: "API_ETL_SURVEY_DASHBOARD",
   SURVEY_INTERVIEWS: "API_ETL_SURVEY_INTERVIEWS",
   REFRESH_SURVEY_DASHBOARD: "API_ETL_REFRESH_SURVEY_DASHBOARD",
@@ -262,6 +263,13 @@ function reducer(
     eligibleMembersPageInfo: {},
     eligibleMembersTotalCount: 0,
 
+    fetchingTargetingForms: false,
+    fetchedTargetingForms: false,
+    errorTargetingForms: null,
+    targetingForms: [],
+    targetingFormsPageInfo: {},
+    targetingFormsTotalCount: 0,
+
     // Survey Monitoring Dashboard
     fetchingSurveyDashboard: false,
     fetchedSurveyDashboard: false,
@@ -443,6 +451,30 @@ function reducer(
         fetchingEligibleHouseholds: false,
         fetchedEligibleHouseholds: true,
         errorEligibleHouseholds: formatServerError(action.payload),
+      };
+    case REQUEST(ACTION_TYPE.SEARCH_TARGETING_FORMS):
+      return {
+        ...state,
+        fetchingTargetingForms: true,
+        fetchedTargetingForms: false,
+        errorTargetingForms: null,
+      };
+    case SUCCESS(ACTION_TYPE.SEARCH_TARGETING_FORMS):
+      return {
+        ...state,
+        fetchingTargetingForms: false,
+        fetchedTargetingForms: true,
+        errorTargetingForms: formatGraphQLError(action.payload),
+        targetingForms: parseData(action.payload.data?.targetingForm),
+        targetingFormsPageInfo: pageInfo(action.payload.data?.targetingForm),
+        targetingFormsTotalCount: action.payload.data?.targetingForm?.totalCount ?? 0,
+      };
+    case ERROR(ACTION_TYPE.SEARCH_TARGETING_FORMS):
+      return {
+        ...state,
+        fetchingTargetingForms: false,
+        fetchedTargetingForms: true,
+        errorTargetingForms: formatServerError(action.payload),
       };
     case REQUEST(ACTION_TYPE.FETCH_ELIGIBLE_MEMBERS):
       return {

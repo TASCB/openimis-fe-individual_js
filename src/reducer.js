@@ -68,6 +68,8 @@ export const ACTION_TYPE = {
   FETCH_ELIGIBLE_HOUSEHOLDS: "FETCH_ELIGIBLE_HOUSEHOLDS",
   FETCH_ELIGIBLE_MEMBERS: "FETCH_ELIGIBLE_MEMBERS",
   SEARCH_TARGETING_FORMS: "INDIVIDUAL_SEARCH_TARGETING_FORMS",
+  FETCH_IMPORT_CHECKS: "INDIVIDUAL_FETCH_IMPORT_CHECKS",
+  SEARCH_IMPORT_CHECK_RECORDS: "INDIVIDUAL_SEARCH_IMPORT_CHECK_RECORDS",
   SURVEY_DASHBOARD: "API_ETL_SURVEY_DASHBOARD",
   SURVEY_INTERVIEWS: "API_ETL_SURVEY_INTERVIEWS",
   REFRESH_SURVEY_DASHBOARD: "API_ETL_REFRESH_SURVEY_DASHBOARD",
@@ -263,6 +265,15 @@ function reducer(
     eligibleMembersPageInfo: {},
     eligibleMembersTotalCount: 0,
 
+    fetchingImportChecks: false,
+    errorImportChecks: null,
+    importChecks: [],
+    fetchingImportCheckRecords: false,
+    fetchedImportCheckRecords: false,
+    errorImportCheckRecords: null,
+    importCheckRecords: [],
+    importCheckRecordsPageInfo: {},
+    importCheckRecordsTotalCount: 0,
     fetchingTargetingForms: false,
     fetchedTargetingForms: false,
     errorTargetingForms: null,
@@ -451,6 +462,41 @@ function reducer(
         fetchingEligibleHouseholds: false,
         fetchedEligibleHouseholds: true,
         errorEligibleHouseholds: formatServerError(action.payload),
+      };
+    case REQUEST(ACTION_TYPE.FETCH_IMPORT_CHECKS):
+      return { ...state, fetchingImportChecks: true, errorImportChecks: null };
+    case SUCCESS(ACTION_TYPE.FETCH_IMPORT_CHECKS):
+      return {
+        ...state,
+        fetchingImportChecks: false,
+        errorImportChecks: formatGraphQLError(action.payload),
+        importChecks: action.payload.data?.importChecks ?? [],
+      };
+    case ERROR(ACTION_TYPE.FETCH_IMPORT_CHECKS):
+      return { ...state, fetchingImportChecks: false, errorImportChecks: formatServerError(action.payload) };
+    case REQUEST(ACTION_TYPE.SEARCH_IMPORT_CHECK_RECORDS):
+      return {
+        ...state,
+        fetchingImportCheckRecords: true,
+        fetchedImportCheckRecords: false,
+        errorImportCheckRecords: null,
+      };
+    case SUCCESS(ACTION_TYPE.SEARCH_IMPORT_CHECK_RECORDS):
+      return {
+        ...state,
+        fetchingImportCheckRecords: false,
+        fetchedImportCheckRecords: true,
+        errorImportCheckRecords: formatGraphQLError(action.payload),
+        importCheckRecords: action.payload.data?.importCheckRecords?.edges?.map(({ node }) => node) ?? [],
+        importCheckRecordsPageInfo: pageInfo(action.payload.data?.importCheckRecords),
+        importCheckRecordsTotalCount: action.payload.data?.importCheckRecords?.totalCount ?? 0,
+      };
+    case ERROR(ACTION_TYPE.SEARCH_IMPORT_CHECK_RECORDS):
+      return {
+        ...state,
+        fetchingImportCheckRecords: false,
+        fetchedImportCheckRecords: true,
+        errorImportCheckRecords: formatServerError(action.payload),
       };
     case REQUEST(ACTION_TYPE.SEARCH_TARGETING_FORMS):
       return {

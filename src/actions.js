@@ -1887,6 +1887,18 @@ export function fetchTargetingForms(mm, params) {
   return graphql(payload, ACTION_TYPE.SEARCH_TARGETING_FORMS);
 }
 
+export function fetchImportChecks(filters) {
+  return graphql(formatQuery('importChecks', filters, ['code', 'count']), ACTION_TYPE.FETCH_IMPORT_CHECKS);
+}
+
+export function fetchImportCheckRecords(check, params) {
+  const payload = formatPageQueryWithCount('importCheckRecords', [`check: "${check}"`, ...params], [
+    'id', 'openType', 'openId', 'code', 'name', 'reason', 'newHead',
+    'location { name parent { name parent { name parent { name } } } }',
+  ]);
+  return graphql(payload, ACTION_TYPE.SEARCH_IMPORT_CHECK_RECORDS);
+}
+
 export function deleteTargetingForm(id, reason, clientMutationLabel) {
   return graphqlMutation(
     `mutation ($input: DeleteTargetingFormMutationInput!) {

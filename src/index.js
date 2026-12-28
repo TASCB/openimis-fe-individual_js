@@ -85,7 +85,7 @@ import EnrollmentGroupPage from './pages/EnrollmentGroupPage';
 import GroupMenu from './components/dialogs/GroupMenu';
 import EligibleHouseholdsMenu from './components/dialogs/EligibleHouseholdsMenu';
 import { BenefitsGroupTabLabel, BenefitsGroupTabPanel } from './components/BenefitsGroupTab';
-import ImportDataApiPage from './pages/ImportDataApiPage';
+import ImportDataPage from './pages/ImportDataPage';
 import PmtConfigurationPage from './pages/PmtConfigurationPage';
 import PmtEnrollmentListPage from './pages/PmtEnrollmentListPage';
 import SurveyMonitoringDashboardPage from './pages/SurveyMonitoringDashboardPage';
@@ -130,7 +130,7 @@ const DEFAULT_CONFIG = {
     { path: `${ROUTE_INDIVIDUAL}/:individual_uuid?`, component: IndividualPage },
     { path: `${ROUTE_INDIVIDUAL_FROM_GROUP}/:individual_uuid?`, component: IndividualPage },
     { path: `${ROUTE_GROUP}/:group_uuid?`, component: GroupPage },
-    { path: ROUTE_API_IMPORTS, component: ImportDataApiPage },
+    { path: ROUTE_API_IMPORTS, component: ImportDataPage },
     { path: ROUTE_PMT_CONFIGURATION, component: PmtConfigurationPage },
     { path: ROUTE_PMT_ENROLLMENT_LIST, component: PmtEnrollmentListPage },
     { path: ROUTE_SURVEY_DASHBOARD, component: SurveyMonitoringDashboardPage },

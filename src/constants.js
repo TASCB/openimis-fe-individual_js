@@ -19,6 +19,7 @@ export const RIGHT_GROUP_CREATE = 180002;
 export const RIGHT_GROUP_UPDATE = 180003;
 export const RIGHT_GROUP_DELETE = 180004;
 export const RIGHT_PMT_RERUN = 180005;
+export const RIGHT_IMPORT_CHECK = 953001;
 export const RIGHT_TARGETING_FORM_SEARCH = 180008;
 export const RIGHT_TARGETING_FORM_UPLOAD = 180009;
 
@@ -29,6 +30,8 @@ export const RIGHT_SCHEMA_SEARCH = 171001;
 
 export const RIGHT_SURVEY_DASHBOARD = 953101;
 
+export const IMPORT_DATA_TAB_VALUE = 'importData';
+export const IMPORT_CHECK_TAB_VALUE = 'importCheck';
 export const BENEFIT_PLANS_LIST_TAB_VALUE = 'BenefitPlansListTab';
 export const INDIVIDUALS_LIST_TAB_VALUE = 'IndividualsListTab';
 export const INDIVIDUAL_CHANGELOG_TAB_VALUE = 'IndividualChangelogTab';

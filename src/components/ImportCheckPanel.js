@@ -17,7 +17,6 @@ import { searcherTableRules } from '../util/searcher-table';
 import { LOC_LEVELS, locationAtLevel } from '../util/searcher-utils';
 
 const ROUTES = {
-  HOUSEHOLD: 'individual.route.group',
   MEMBER: 'individual.route.individual',
   RM4_HOUSEHOLD: 'legacy_individual.route.rm4_group',
 };

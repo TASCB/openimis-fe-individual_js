@@ -171,7 +171,7 @@ export const ACCEPT = 'ACCEPT';
 export const REJECT = 'REJECT';
 
 export const ROUTE_PMT_CONFIGURATION = 'pmt-configuration';
-export const PMT_DEFAULT_CUTOFF = 11.01;
+export const PMT_DEFAULT_CUTOFF = 10.926;
 export const PMT_CUTOFF_MIN = 0;
 export const PMT_CUTOFF_MAX = 50;
 
@@ -188,15 +188,6 @@ export const PMT_CONFIG_TABS_PANEL_CONTRIBUTION_KEY = 'pmtConfiguration.TabPanel
 export const PMT_FORMULA_LABEL = 'PmtGlobalFormula';
 export const PMT_FORMULA_TASK_SOURCE = 'PmtGlobalFormulaService';
 export const RIGHT_PMT_FORMULA_UPDATE = 180007;
-
-export const PMT_FORMULA_DEFAULTS = {
-  cutoff: 11.01,
-  intercept: 11.688,
-  household_size_coef: -0.10,
-  working_age_coef: -0.043,
-  urban_coef: 0.0,
-  assets: {},
-};
 
 export const PMT_CLASS = {
   POOR: 'POOR',

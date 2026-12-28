@@ -16,6 +16,7 @@ import { adjustPmtCutoff, fetchPmtAuditSummary, fetchPmtGlobalFormula } from '..
 import PmtConfirmationDialog from '../dialogs/PmtConfirmationDialog';
 import PmtProgressDialog from '../dialogs/PmtProgressDialog';
 import { validatePmtCutoff } from '../../util/pmt-validation';
+import { formulaCutoffOf } from '../../util/pmt-formula';
 import {
   PMT_ADJUSTMENT_TAB_VALUE, PMT_DEFAULT_CUTOFF, INDIVIDUAL_MODULE_NAME,
 } from '../../constants';
@@ -64,21 +65,17 @@ function PmtAdjustmentTabPanelComponent({
   const infoKey = scopeName ? 'pmt.adjustment.infoScoped' : 'pmt.adjustment.infoAll';
   const [closedInfoKey, setClosedInfoKey] = useState(null);
 
-  const formulaCutoff = useMemo(() => {
-    try {
-      const f = typeof pmtGlobalFormula?.formula === 'string'
-        ? JSON.parse(pmtGlobalFormula.formula) : pmtGlobalFormula?.formula;
-      return f?.cutoff != null ? Number(f.cutoff) : null;
-    } catch (e) {
-      return null;
-    }
-  }, [pmtGlobalFormula]);
+  const formulaCutoff = formulaCutoffOf(pmtGlobalFormula);
   const differsFromFormula = formulaCutoff != null && validation.isValid
     && Math.abs(parseFloat(adjustmentCutoff) - formulaCutoff) > 1e-9;
 
   useEffect(() => {
     if (value === PMT_ADJUSTMENT_TAB_VALUE && !pmtGlobalFormula && !fetchingPmtGlobalFormula) fetchFormula();
   }, [value]);
+
+  useEffect(() => {
+    if (formulaCutoff != null && !cutoffSuggestion) setAdjustmentCutoff(String(formulaCutoff));
+  }, [formulaCutoff]);
 
   useEffect(() => {
     if (!cutoffSuggestion) return;

@@ -17,7 +17,7 @@ import {
   CLEAR, ERROR, REQUEST, SET, SUCCESS,
 } from './util/action-type';
 import {
-  ACCEPT, APPROVED, FAILED, REJECT,
+  ACCEPT, APPROVED, FAILED, PMT_DEFAULT_CUTOFF, REJECT,
 } from './constants';
 
 const WORKFLOWS_FULL_PROJECTION = () => ['name', 'group'];
@@ -1396,7 +1396,7 @@ export function fetchPmtHouseholds(modulesManager, params = {}) {
   );
 }
 
-export function rerunPmt(modulesManager, districtCode, regionCode = null, pmtCutoff = 11.01) {
+export function rerunPmt(modulesManager, districtCode, regionCode = null, pmtCutoff = PMT_DEFAULT_CUTOFF) {
   const mutation = prepareMutation(
     `
       mutation (
@@ -1450,7 +1450,7 @@ export function rerunPmt(modulesManager, districtCode, regionCode = null, pmtCut
   );
 }
 
-export function adjustPmtCutoff(modulesManager, districtCode, regionCode = null, pmtCutoff = 11.01) {
+export function adjustPmtCutoff(modulesManager, districtCode, regionCode = null, pmtCutoff = PMT_DEFAULT_CUTOFF) {
   const mutation = prepareMutation(
     `
       mutation (

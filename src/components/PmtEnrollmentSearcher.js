@@ -26,6 +26,7 @@ import {
   ROWS_PER_PAGE_OPTIONS,
   INDIVIDUAL_MODULE_NAME,
   PMT_CLASS_LABEL_KEYS,
+  PMT_DEFAULT_CUTOFF,
 } from '../constants';
 import PmtEnrollmentSearcherFilter from './PmtEnrollmentSearcherFilter';
 import { exportPmtEnrollmentPdf } from '../util/pdf-export';
@@ -124,7 +125,7 @@ function PmtEnrollmentSearcher({
 
     queryParams.push(`offset: ${page * pageSize}`);
     queryParams.push(`limit: ${pageSize}`);
-    queryParams.push(`pmtCutoff: ${initialPmtCutoff ?? 11.01}`);
+    queryParams.push(`pmtCutoff: ${initialPmtCutoff ?? PMT_DEFAULT_CUTOFF}`);
 
     return queryParams;
   };
@@ -219,7 +220,7 @@ function PmtEnrollmentSearcher({
         households: allHouseholds,
         generatedDate: new Date(),
         districtCode: districtName,
-        pmtCutoff: initialPmtCutoff ?? 11.01,
+        pmtCutoff: initialPmtCutoff ?? PMT_DEFAULT_CUTOFF,
         totalCount: exportedCount,
         pmtClass: getExportPmtClass(currentFilters, allHouseholds),
       });

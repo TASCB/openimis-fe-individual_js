@@ -10,10 +10,11 @@ import Alert from '@material-ui/lab/Alert';
 import {
   formatMessage, PublishedComponent, TextInput, withModulesManager,
 } from '@openimis/fe-core';
-import { rerunPmt, fetchPmtAuditSummary } from '../../actions';
+import { rerunPmt, fetchPmtAuditSummary, fetchPmtGlobalFormula } from '../../actions';
 import PmtConfirmationDialog from '../dialogs/PmtConfirmationDialog';
 import PmtProgressDialog from '../dialogs/PmtProgressDialog';
 import { validatePmtConfiguration } from '../../util/pmt-validation';
+import { formulaCutoffOf } from '../../util/pmt-formula';
 import {
   PMT_RERUN_TAB_VALUE, PMT_DEFAULT_CUTOFF, INDIVIDUAL_MODULE_NAME,
 } from '../../constants';
@@ -44,7 +45,8 @@ function PmtRerunTabLabel({
 function PmtRerunTabPanelComponent({
   intl, classes, value, modulesManager,
   submittingPmtRerun, pmtRerunMutation, errorPmtRerun,
-  rerunPmt: rerunPmtAction, fetchPmtAuditSummary: fetchAuditAction,
+  pmtGlobalFormula, fetchingPmtGlobalFormula,
+  rerunPmt: rerunPmtAction, fetchPmtAuditSummary: fetchAuditAction, fetchPmtGlobalFormula: fetchFormula,
 }) {
   const [pmtCutoff, setPmtCutoff] = useState(PMT_DEFAULT_CUTOFF.toString());
   const [selectedRegion, setSelectedRegion] = useState(null);
@@ -53,6 +55,16 @@ function PmtRerunTabPanelComponent({
   const [openProgress, setOpenProgress] = useState(false);
   const [progressMutationId, setProgressMutationId] = useState(null);
   const [configError, setConfigError] = useState(null);
+
+  const formulaCutoff = formulaCutoffOf(pmtGlobalFormula);
+
+  useEffect(() => {
+    if (value === PMT_RERUN_TAB_VALUE && !pmtGlobalFormula && !fetchingPmtGlobalFormula) fetchFormula();
+  }, [value]);
+
+  useEffect(() => {
+    if (formulaCutoff != null) setPmtCutoff(String(formulaCutoff));
+  }, [formulaCutoff]);
 
   const validation = useMemo(
     () => validatePmtConfiguration({ pmtCutoff, selectedDistrict }),
@@ -190,9 +202,14 @@ const mapStateToProps = (state) => ({
   submittingPmtRerun: state.individual.submittingPmtRerun,
   pmtRerunMutation: state.individual.pmtRerunMutation,
   errorPmtRerun: state.individual.errorPmtRerun,
+  pmtGlobalFormula: state.individual.pmtGlobalFormula,
+  fetchingPmtGlobalFormula: state.individual.fetchingPmtGlobalFormula,
 });
 
-const mapDispatchToProps = (dispatch) => bindActionCreators({ rerunPmt, fetchPmtAuditSummary }, dispatch);
+const mapDispatchToProps = (dispatch) => bindActionCreators(
+  { rerunPmt, fetchPmtAuditSummary, fetchPmtGlobalFormula },
+  dispatch,
+);
 
 const PmtRerunTabPanel = withModulesManager(
   injectIntl(withTheme(withStyles(styles)(

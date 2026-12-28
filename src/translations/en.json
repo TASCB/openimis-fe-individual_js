@@ -400,7 +400,7 @@
       "selectRegion": "Select Region",
       "selectDistrict": "Select District",
       "button": "Apply PMT Cutoff & Refresh Results",
-      "info": "This will recalculate PMT scores for all households in the selected district using the new cutoff"
+      "info": "This will recalculate PMT scores for the households in the selected district using the new cutoff. Households without the PSSN III answers are skipped."
     },
     "formula": {
       "tab": "Formula & Parameters",
@@ -410,18 +410,26 @@
         "title": "Coefficients"
       },
       "field": {
-        "cutoff": "Cutoff (POOR if score ≤)",
-        "intercept": "Intercept",
-        "household_size_coef": "Household-size coefficient",
-        "working_age_coef": "Working-age (15–64) coefficient",
-        "urban_coef": "Urban coefficient"
+        "cutoff": "Cutoff (POOR if score ≤)"
       },
-      "assets": {
-        "title": "Asset coefficients",
-        "code": "Asset code",
-        "coef": "Coefficient",
-        "add": "Add asset",
-        "count": "# Assets"
+      "model": {
+        "intercept": "Constant",
+        "sizeCoef": "Size weight (× ln AE)",
+        "crowdingCoef": "Crowding weight",
+        "roomsField": "Sleeping rooms question",
+        "low": "PMT score at 1 (1–100)",
+        "high": "PMT score at 100 (1–100)",
+        "scale": "AE = adult equivalents: {bands} age bands by sex · crowding = members ÷ sleeping rooms",
+        "members": "Members counted when {field} is {codes}",
+        "indicators": "Yes/no variables",
+        "key": "Variable",
+        "field": "Question",
+        "headField": "Question (household head)",
+        "codes": "Answer codes, comma-separated",
+        "coef": "Weight",
+        "add": "Add variable",
+        "count": "# Variables",
+        "questionnaires": "Questionnaires accepted (empty = all)"
       },
       "submit": {
         "button": "Submit for approval",
@@ -433,8 +441,8 @@
       "validation": {
         "coefRequired": "All coefficients are required and must be numeric.",
         "cutoffRange": "Cutoff must be greater than 0 and at most 50.",
-        "duplicateAsset": "Duplicate asset codes are not allowed.",
-        "assetCoefNumeric": "Asset coefficients must be numeric."
+        "indicatorIncomplete": "Every variable needs a name, a question, answer codes and a numeric weight.",
+        "indicatorDuplicate": "Variable names must be unique."
       },
       "tasks": {
         "title": "PMT Formula Changes"
@@ -566,7 +574,7 @@
       "no": "Cancel"
     },
     "help": {
-      "cutoff": "The PMT (Proxy Means Test) cutoff is a score threshold. Households scoring at or below this value are classified as ELIGIBLE, above it as NON-ELIGIBLE. Default is 11.01",
+      "cutoff": "The PMT (Proxy Means Test) cutoff is a score threshold. Households scoring at or below this value are classified as ELIGIBLE, above it as NON-ELIGIBLE.",
       "district": "Select a district to recalculate PMT for all households in that district"
     },
     "progress": {

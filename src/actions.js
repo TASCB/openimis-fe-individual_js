@@ -1926,3 +1926,16 @@ export async function uploadTargetingForm({
     return { success: false };
   }
 }
+
+export function fetchRegistryReport(variables) {
+  return async (dispatch) => {
+    const response = await dispatch(graphqlWithVariables(
+      `query RegistryReport($kind: String!, $level: String, $locationUuid: UUID, $status: String, $export: Boolean) {
+        registryAreaReport(kind: $kind, level: $level, locationUuid: $locationUuid, status: $status, export: $export)
+      }`,
+      variables,
+    ));
+    const report = response?.error ? null : response?.payload?.data?.registryAreaReport;
+    return typeof report === 'string' ? JSON.parse(report) : report ?? null;
+  };
+}

@@ -17,6 +17,7 @@ import NonConsentedHouseholdsPage from './pages/NonConsentedHouseholdsPage';
 import EligibleHouseholdsPage from './pages/EligibleHouseholdsPage';
 import EligibleMembersPage from './pages/EligibleMembersPage';
 import TargetingFormsPage from './pages/TargetingFormsPage';
+import RegistryAreaReport from './components/reports/RegistryAreaReport';
 import IndividualPage from './pages/IndividualPage';
 import EnrollmentPage from './pages/EnrollmentPage';
 import GroupsPage from './pages/GroupsPage';
@@ -57,6 +58,7 @@ import {
   RIGHT_INDIVIDUAL_CREATE,
   RIGHT_PMT_RERUN,
   RIGHT_SURVEY_DASHBOARD,
+  RIGHT_REGISTRY_REPORTS,
   RIGHT_TARGETING_FORM_SEARCH,
   PMT_FORMULA_LABEL,
   PMT_CONFIG_TABS_LABEL_CONTRIBUTION_KEY,
@@ -116,6 +118,10 @@ const ROUTE_TARGETING_FORMS = 'targeting-forms';
 const BENEFIT_PLAN_TABS_LABEL_REF_KEY = 'socialProtection.BenefitPlansListTabLabel';
 const BENEFIT_PLAN_TABS_PANEL_REF_KEY = 'socialProtection.BenefitPlansListTabPanel';
 const { BenefitPlansListTabLabel, BenefitPlansListTabPanel } = getBenefitPlansListTab();
+
+const REGISTRY_REPORTS = ['households', 'members', 'education', 'disability', 'nida'].map((kind) => ({
+  key: kind, label: `registryReport.tab.${kind}`, component: RegistryAreaReport, props: { kind },
+}));
 
 const DEFAULT_CONFIG = {
   translations: [{ key: 'en', messages: flatten(messages_en) }],
@@ -208,6 +214,25 @@ const DEFAULT_CONFIG = {
       route: `/${ROUTE_TARGETING_FORMS}`,
       filter: (rights) => rights.includes(RIGHT_TARGETING_FORM_SEARCH),
       id: 'individual.targetingForms',
+    },
+  ],
+  'report.ReportTabs': [
+    {
+      key: 'registry',
+      module: INDIVIDUAL_MODULE_NAME,
+      label: 'registryReport.section',
+      rights: [RIGHT_REGISTRY_REPORTS],
+      position: 5,
+      reports: REGISTRY_REPORTS,
+    },
+  ],
+  'invoice.MainMenu': [
+    {
+      text: <FormattedMessage module={INDIVIDUAL_MODULE_NAME} id="registryReport.section" />,
+      icon: <People />,
+      route: '/reports?tab=registry',
+      filter: (rights) => rights.includes(RIGHT_REGISTRY_REPORTS),
+      id: 'individual.registryReportsTab',
     },
   ],
   refs: [
